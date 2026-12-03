@@ -1,0 +1,3714 @@
+/* ========================================
+   SeriArchive - Minimal Pastel Design
+======================================== */
+
+
+/* 1. 공통 디자인 변수 */
+
+:root {
+  --background: #F7F5F0;
+  --sidebar: #EFEBF5;
+  --white: #FFFFFF;
+
+  --purple: #B9A3D8;
+  --purple-light: #E9E1F5;
+  --purple-dark: #796393;
+
+  --text: #494253;
+  --muted: #797181;
+  --border: #E8E3EC;
+
+  --design-radius: 16px;
+  --design-shadow: 0 4px 18px rgba(73, 66, 83, 0.045);
+  --design-transition: 0.18s ease;
+}
+
+
+/* 2. 기본 화면 및 글꼴 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Malgun Gothic",
+    sans-serif;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  transition:
+    background-color var(--design-transition),
+    border-color var(--design-transition),
+    box-shadow var(--design-transition),
+    transform var(--design-transition);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* 3. 사이드바 */
+
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid #E4DEED;
+}
+
+.sidebar .menu-item {
+  position: relative;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  padding: 13px 16px;
+  margin-bottom: 5px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  color: #62596C;
+
+  transition:
+    background-color var(--design-transition),
+    color var(--design-transition);
+}
+
+.sidebar .menu-item:hover {
+  background: #E5DDEF;
+  color: var(--purple-dark);
+}
+
+.sidebar .menu-item.active {
+  background: #DED2EF;
+  color: #695183;
+  font-weight: 700;
+}
+
+.sidebar .menu-item.active::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 25%;
+
+  width: 3px;
+  height: 50%;
+
+  border-radius: 0 4px 4px 0;
+
+  background: #9276B9;
+}
+
+
+/* 4. 상단 헤더 */
+
+.topbar,
+.top-bar {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--border);
+}
+
+#pageTitle {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+#todayDate {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+
+/* 5. 페이지 상단 소개 영역 */
+
+.welcome {
+  background: linear-gradient(
+    120deg,
+    #E9E1F5 0%,
+    #F1EBF8 65%,
+    #F6F0F8 100%
+  );
+
+  border: 1px solid #E4DAF0;
+  border-radius: 18px;
+
+  padding: 28px 30px;
+  margin-bottom: 24px;
+
+  box-shadow: none;
+}
+
+.welcome h2 {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  color: #494253;
+}
+
+.eyebrow {
+  color: #796393;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+
+/* 6. 공통 패널 */
+
+.panel {
+  background: var(--white);
+
+  border: 1px solid var(--border);
+  border-radius: var(--design-radius);
+
+  padding: 26px;
+
+  box-shadow: var(--design-shadow);
+}
+
+.panel h2 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+
+/* 7. 통계 카드 */
+
+.stat-card {
+  background: #FFFFFF;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  padding: 22px 20px;
+
+  box-shadow: var(--design-shadow);
+
+  transition:
+    transform var(--design-transition),
+    box-shadow var(--design-transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 24px rgba(73, 66, 83, 0.08);
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-card h3 {
+  font-size: 28px;
+  font-weight: 750;
+
+  letter-spacing: -0.8px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.statistics-mini-card {
+  background: #F8F6FA;
+  border: 1px solid #EDE7F2;
+  border-radius: 12px;
+}
+
+.statistics-mini-card h3 {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 8. 검색창 및 입력창 */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border: 1px solid #E3DDE9;
+  border-radius: 9px;
+
+  background: #FFFFFF;
+  color: var(--text);
+
+  font-size: 14px;
+
+  transition:
+    border-color var(--design-transition),
+    box-shadow var(--design-transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #A29AA9;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+
+  border-color: #B9A3D8;
+
+  box-shadow:
+    0 0 0 3px rgba(185, 163, 216, 0.18);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #9276B9;
+}
+
+button:focus-visible,
+.menu-item:focus-visible {
+  outline: 2px solid #9276B9;
+  outline-offset: 3px;
+}
+
+
+/* 9. 주요 버튼 */
+
+.login-button,
+.save-match-button,
+#registerPlayerButton {
+  background: #9276B9;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 10px;
+
+  font-weight: 600;
+}
+
+.login-button:hover,
+.save-match-button:hover,
+#registerPlayerButton:hover {
+  background: #8063A8;
+}
+
+.manage-refresh-button,
+.add-player-button,
+.edit-match-button,
+.rename-player-button {
+  background: #F0EAF7;
+  color: #796393;
+
+  border: 1px solid #E5DCEF;
+  border-radius: 8px;
+}
+
+.manage-refresh-button:hover,
+.add-player-button:hover,
+.edit-match-button:hover,
+.rename-player-button:hover {
+  background: #E4D9F1;
+}
+
+.delete-match-button,
+.delete-player-button,
+.remove-player-button {
+  background: #FAEEEE;
+  color: #A14B4B;
+
+  border: 1px solid #F0DADA;
+  border-radius: 8px;
+}
+
+.delete-match-button:hover,
+.delete-player-button:hover,
+.remove-player-button:hover {
+  background: #F5DCDC;
+}
+
+
+/* 10. 전적 테이블 */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 10px;
+}
+
+.record-table,
+.opponent-table,
+.player-manage-table {
+  border-collapse: collapse;
+  font-size: 13px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.record-table th,
+.opponent-table th,
+.player-manage-table th {
+  background: #F0EBF6;
+  color: #796393;
+
+  padding: 14px 12px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.record-table td,
+.opponent-table td,
+.player-manage-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #F0EDF3;
+}
+
+.record-table tbody tr:hover,
+.opponent-table tbody tr:hover,
+.player-manage-table tbody tr:hover {
+  background: #FAF8FC;
+}
+
+.record-table tbody tr:last-child td,
+.opponent-table tbody tr:last-child td,
+.player-manage-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* 11. 승무패 표시 */
+
+.match-result {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 32px;
+  padding: 4px 10px;
+
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.match-result.win {
+  background: #DDEEE3;
+  color: #32734A;
+}
+
+.match-result.draw {
+  background: #F3ECD5;
+  color: #93782F;
+}
+
+.match-result.lose {
+  background: #F5DCDC;
+  color: #A14B4B;
+}
+
+
+/* 12. 선수 이름 태그 */
+
+.player-tag,
+.opponent-tag {
+  display: inline-block;
+
+  padding: 4px 9px;
+  margin: 2px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.player-tag {
+  background: #EDE6F6;
+  color: #796393;
+}
+
+.opponent-tag {
+  background: #F7E9E9;
+  color: #A14B4B;
+}
+
+
+/* 13. 관리자 탭 */
+
+.admin-tab {
+  background: #FFFFFF;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 10px;
+
+  color: #797181;
+}
+
+.admin-tab:hover {
+  background: #F7F3FB;
+}
+
+.admin-tab.active {
+  background: #E9E1F5;
+  border-color: #D6C6E9;
+  color: #796393;
+
+  font-weight: 700;
+}
+
+.manage-match-card {
+  border: 1px solid #E8E3EC;
+  border-radius: 12px;
+
+  background: #FFFFFF;
+
+  box-shadow: var(--design-shadow);
+}
+
+
+/* 14. 빈 화면 */
+
+.empty-state {
+  background: #FAF8FC;
+
+  border: 1px dashed #DED5E9;
+  border-radius: 12px;
+
+  padding: 30px 20px;
+
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+
+/* 15. 스크롤바 */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6CBE4;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B9A3D8;
+}
+
+
+/* 16. 작은 화면 기본 대응 */
+
+@media (max-width: 700px) {
+
+  .welcome {
+    padding: 20px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  .panel {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .stat-card {
+    padding: 16px 12px;
+  }
+
+  .stat-card h3 {
+    font-size: 23px;
+  }
+
+  .record-table td,
+  .opponent-table td,
+  .player-manage-table td {
+    padding: 10px;
+  }
+
+}
+
+
+/* 17. 모션 감소 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  button,
+  .stat-card,
+  .menu-item,
+  input,
+  select,
+  textarea {
+    transition: none;
+  }
+
+  .stat-card:hover {
+    transform: none;
+  }
+
+}
+/* ========================================
+   전적 기록 페이지 공간 활용도 개선
+======================================== */
+
+#records .welcome {
+  padding: 20px 28px;
+  margin-bottom: 20px;
+}
+
+#records .welcome h2 {
+  font-size: 24px;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+#records .welcome p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+#records .stat-card {
+  padding: 16px 20px;
+}
+
+#records .stat-card p {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+#records .stat-card h3 {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 28px;
+}
+
+#records .record-stat-grid {
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+#records .panel {
+  padding: 22px 24px;
+}
+
+#records .record-table th {
+  padding: 12px 10px;
+}
+
+#records .record-table td {
+  padding: 12px 10px;
+}
+
+#records .record-table tbody tr:nth-child(even) {
+  background: #FCFAFD;
+}
+
+#records .record-table tbody tr:hover {
+  background: #F3EDF9;
+}
+/* ========================================
+   전체 통계 페이지 공간 활용도 개선
+======================================== */
+
+/* 상단 소개 배너 */
+
+#statistics .welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 20px 28px;
+  margin-bottom: 18px;
+}
+
+#statistics .welcome h2 {
+  font-size: 24px;
+  margin: 6px 0;
+}
+
+#statistics .welcome p {
+  margin: 5px 0;
+}
+
+#refreshStatistics {
+  flex-shrink: 0;
+  padding: 10px 18px;
+}
+
+
+/* 기간 필터 */
+
+#statistics .statistics-filter-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 14px 20px;
+  margin-bottom: 18px;
+}
+
+#statisticsMessage {
+  margin: 0;
+}
+
+
+/* 전체 경기 요약 */
+
+#statistics .statistics-section-heading {
+  margin: 18px 0 12px;
+}
+
+#statistics .statistics-section-heading h2 {
+  font-size: 20px;
+  margin: 4px 0;
+}
+
+#statistics .statistics-summary-grid {
+  gap: 14px;
+}
+
+#statistics .stat-card {
+  padding: 16px 20px;
+}
+
+#statistics .stat-card p {
+  margin: 0 0 8px;
+}
+
+#statistics .stat-card h3 {
+  margin: 0;
+  font-size: 28px;
+}
+
+
+/* 통계 패널 공통 */
+
+#statistics .statistics-panel {
+  padding: 22px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+#statistics .statistics-panel > .eyebrow {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+#statistics .statistics-panel > h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+
+/* 펀딩킬내기 도넛 그래프 */
+
+#statistics .funding-stat-layout {
+  gap: 35px;
+  padding: 15px 5px 20px;
+}
+
+#statistics .funding-chart-wrap {
+  width: 180px;
+  height: 180px;
+}
+
+#statistics .funding-chart-center strong {
+  font-size: 28px;
+}
+
+#statistics .funding-result-list > div {
+  padding: 9px 0;
+}
+
+#statistics .funding-result-list strong {
+  font-size: 18px;
+}
+
+
+/* 연속 기록 및 평균 순위 카드 */
+
+#statistics .statistics-mini-card {
+  padding: 16px 12px;
+}
+
+#statistics .statistics-mini-card p {
+  margin-bottom: 8px;
+}
+
+#statistics .statistics-mini-card h3 {
+  font-size: 25px;
+}
+
+
+/* 공장 최근 경기 */
+
+#statistics .factory-summary-grid {
+  margin: 15px 0;
+}
+
+#statistics .factory-summary-grid p {
+  margin: 0;
+}
+
+#statistics .factory-summary-grid h3 {
+  margin: 5px 0;
+}
+
+
+/* 모바일 화면 기본 대응 */
+
+@media (max-width: 700px) {
+
+  #statistics .welcome {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  #statistics .statistics-filter-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #statistics .statistics-panel {
+    padding: 16px;
+  }
+
+  #statistics .funding-stat-layout {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  #statistics .stat-card {
+    padding: 14px 12px;
+  }
+
+  #statistics .statistics-mini-card h3 {
+    font-size: 20px;
+  }
+
+}
+/* ========================================
+   전체 통계 2단 대시보드 레이아웃
+======================================== */
+
+
+/* 1. 펀딩킬내기 + 평균 순위 */
+
+.stats-feature-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1fr);
+
+  gap: 18px;
+  margin: 18px 0;
+
+  align-items: stretch;
+}
+
+
+/* 2. 동일한 너비의 2단 배치 */
+
+.stats-pair-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+  margin: 18px 0;
+
+  align-items: stretch;
+}
+
+
+/* 3. 내부 패널 여백 정리 */
+
+.stats-feature-grid > *,
+.stats-pair-grid > * {
+  min-width: 0;
+  margin: 0 !important;
+}
+
+
+/* 4. 그래프 및 표 영역 */
+
+.stats-feature-grid canvas,
+.stats-pair-grid canvas {
+  max-width: 100%;
+}
+
+.stats-feature-grid .table-wrap,
+.stats-pair-grid .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+
+/* 5. 평균 순위 세로 배치 */
+
+.stats-feature-grid
+.ranking-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+
+/* 6. 펀딩킬내기 영역 */
+
+.stats-feature-grid
+.funding-stat-layout {
+  gap: 24px;
+  padding: 12px 0 20px;
+}
+
+.stats-feature-grid
+.funding-chart-wrap {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.stats-feature-grid
+.funding-result-list {
+  min-width: 0;
+}
+
+
+/* 7. 연속 기록 카드 */
+
+.stats-feature-grid
+.statistics-mini-card {
+  padding: 16px 10px;
+}
+
+.stats-feature-grid
+.statistics-mini-card p {
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.stats-feature-grid
+.statistics-mini-card h3 {
+  font-size: 24px;
+  margin: 0;
+}
+
+
+/* 8. 태블릿 및 작은 PC 화면 */
+
+@media (max-width: 1200px) {
+
+  .stats-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-feature-grid
+  .ranking-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* 9. 모바일 화면 */
+
+@media (max-width: 900px) {
+
+  .stats-feature-grid,
+  .stats-pair-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .stats-feature-grid
+  .funding-stat-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stats-feature-grid
+  .funding-result-list {
+    width: 100%;
+  }
+
+  .stats-feature-grid
+  .statistics-mini-card h3 {
+    font-size: 20px;
+  }
+
+}
+/* ========================================
+   전적 테이블 스크롤 및 헤더 고정
+======================================== */
+
+/* 전적 기록 테이블 내부 스크롤 */
+
+#records .table-wrap {
+  max-height: 600px;
+  overflow: auto;
+  position: relative;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 12px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #D6CBE4 transparent;
+}
+
+
+/* 테이블 기본 구조 */
+
+#records .record-table {
+  width: 100%;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 제목 행 고정 */
+
+#records .record-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  background: #EFEBF5;
+  color: #796393;
+
+  padding: 14px 12px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  box-shadow: 0 1px 0 #DED5E9;
+}
+
+
+/* 데이터 행 */
+
+#records .record-table td {
+  padding: 13px 12px;
+
+  vertical-align: middle;
+
+  border-bottom: 1px solid #F0EDF3;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* 홀수 및 짝수 행 */
+
+#records .record-table tbody tr:nth-child(odd) {
+  background: #FFFFFF;
+}
+
+#records .record-table tbody tr:nth-child(even) {
+  background: #FCFAFD;
+}
+
+
+/* 마우스 오버 */
+
+#records .record-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+#records .record-table tbody tr:hover {
+  background: #F0EAF7;
+}
+
+
+/* 날짜 및 번호 */
+
+#records .record-table td:nth-child(1),
+#records .record-table td:nth-child(2) {
+  color: #797181;
+  white-space: nowrap;
+}
+
+
+/* 번호, 결과, 순위, 팀 수, 핑 가운데 정렬 */
+
+#records .record-table th:nth-child(1),
+#records .record-table td:nth-child(1),
+#records .record-table th:nth-child(5),
+#records .record-table td:nth-child(5),
+#records .record-table th:nth-child(6),
+#records .record-table td:nth-child(6),
+#records .record-table th:nth-child(7),
+#records .record-table td:nth-child(7),
+#records .record-table th:nth-child(10),
+#records .record-table td:nth-child(10) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+
+/* 경기 종류 및 방식 */
+
+#records .record-table td:nth-child(3),
+#records .record-table td:nth-child(4) {
+  white-space: nowrap;
+}
+
+
+/* 특이사항 및 메모 */
+
+#records .record-table td:nth-child(11) {
+  min-width: 140px;
+  max-width: 260px;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  color: #797181;
+  font-size: 12px;
+}
+/* ========================================
+   승무패 배지 디자인 개선
+======================================== */
+
+.match-result {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-width: 46px;
+  padding: 5px 11px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* 상태 표시 점 */
+
+.match-result::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+/* 승리 */
+
+.match-result.win {
+  background: #E2F0E7;
+  color: #32734A;
+}
+
+.match-result.win::before {
+  background: #65A37D;
+}
+
+
+/* 무승부 */
+
+.match-result.draw {
+  background: #F6EFDC;
+  color: #93782F;
+}
+
+.match-result.draw::before {
+  background: #B6A05C;
+}
+
+
+/* 패배 */
+
+.match-result.lose {
+  background: #F8E5E5;
+  color: #A14B4B;
+}
+
+.match-result.lose::before {
+  background: #C77C7C;
+}
+/* ========================================
+   선수 이름 태그 디자인 개선
+======================================== */
+
+.player-tag,
+.opponent-tag {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+  margin: 2px;
+
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+
+/* 우리팀 멤버 */
+
+.player-tag {
+  background: #F0EAF7;
+  color: #796393;
+
+  border: 1px solid #E2D7EE;
+}
+
+
+/* 맞밸 선수 */
+
+.opponent-tag {
+  background: #FAEEEE;
+  color: #A14B4B;
+
+  border: 1px solid #F0DADA;
+}
+
+
+/* 선수 이름 열 */
+
+#records .record-table td:nth-child(8),
+#records .record-table td:nth-child(9) {
+  min-width: 120px;
+  max-width: 280px;
+
+  white-space: normal;
+}
+/* ========================================
+   상대 전적 및 같은팀 전적 디자인 개선
+======================================== */
+
+
+/* 1. 페이지별 포인트 색상 */
+
+#opponents {
+  --page-accent: #A16B78;
+  --page-accent-light: #F5E8EA;
+  --page-accent-border: #EBD6DC;
+  --page-hover: #FBF3F5;
+}
+
+#teammates {
+  --page-accent: #796393;
+  --page-accent-light: #E9E1F5;
+  --page-accent-border: #DDD1ED;
+  --page-hover: #F7F3FB;
+}
+
+
+/* 2. 상단 소개 배너 */
+
+#opponents .welcome,
+#teammates .welcome {
+  padding: 20px 28px;
+  margin-bottom: 20px;
+
+  background: linear-gradient(
+    120deg,
+    var(--page-accent-light),
+    #FAF8FB
+  );
+
+  border-color: var(--page-accent-border);
+}
+
+#opponents .eyebrow,
+#teammates .eyebrow {
+  color: var(--page-accent);
+}
+
+#opponents .welcome h2,
+#teammates .welcome h2 {
+  font-size: 24px;
+  margin: 6px 0;
+}
+
+#opponents .welcome p,
+#teammates .welcome p {
+  margin: 5px 0;
+}
+
+
+/* 3. 상단 통계 카드 */
+
+#opponents .opponent-stat-grid,
+#teammates .opponent-stat-grid {
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+#opponents .stat-card,
+#teammates .stat-card {
+  position: relative;
+  min-width: 0;
+
+  padding: 18px 22px;
+
+  border-top: 3px solid
+    var(--page-accent-border);
+}
+
+#opponents .stat-card p,
+#teammates .stat-card p {
+  margin: 0 0 8px;
+}
+
+#opponents .stat-card h3,
+#teammates .stat-card h3 {
+  color: var(--page-accent);
+
+  font-size: 27px;
+  margin: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* 4. 검색창 및 필터 */
+
+#opponents .manage-search,
+#teammates .manage-search {
+  width: 100%;
+  min-height: 42px;
+
+  padding: 11px 15px;
+  margin-bottom: 12px;
+}
+
+#opponents .opponent-filters,
+#teammates .opponent-filters {
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#opponents .opponent-filters select,
+#teammates .opponent-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+
+  padding: 9px 12px;
+}
+
+
+/* 5. 새로고침 버튼 */
+
+#opponents .manage-refresh-button,
+#teammates .manage-refresh-button {
+  background: var(--page-accent-light);
+  color: var(--page-accent);
+
+  border: 1px solid
+    var(--page-accent-border);
+}
+
+#opponents .manage-refresh-button:hover,
+#teammates .manage-refresh-button:hover {
+  background: var(--page-accent-border);
+}
+/* ========================================
+   상대 전적 및 같은팀 전적 테이블
+======================================== */
+
+
+/* 테이블 내부 스크롤 */
+
+#opponents .table-wrap,
+#teammates .table-wrap {
+  max-height: 520px;
+  overflow: auto;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 12px;
+}
+
+
+/* 테이블 기본 구조 */
+
+#opponents .opponent-table,
+#teammates .opponent-table {
+  width: 100%;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 헤더 고정 */
+
+#opponents .opponent-table thead th,
+#teammates .opponent-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  background: var(--page-accent-light);
+  color: var(--page-accent);
+
+  padding: 13px 12px;
+
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  box-shadow: 0 1px 0
+    var(--page-accent-border);
+}
+
+
+/* 데이터 행 */
+
+#opponents .opponent-table td,
+#teammates .opponent-table td {
+  padding: 13px 12px;
+
+  vertical-align: middle;
+
+  font-size: 13px;
+
+  border-bottom: 1px solid #F0EDF3;
+}
+
+
+/* 교차 배경색 */
+
+#opponents .opponent-table tbody tr:nth-child(even),
+#teammates .opponent-table tbody tr:nth-child(even) {
+  background: #FCFAFD;
+}
+
+
+/* 마우스 오버 효과 */
+
+#opponents .opponent-table tbody tr:hover,
+#teammates .opponent-table tbody tr:hover {
+  background: var(--page-hover);
+}
+
+
+/* 선수 이름 버튼 */
+
+#opponents .opponent-name-button,
+#teammates .opponent-name-button {
+  display: inline-block;
+
+  padding: 5px 12px;
+
+  background: var(--page-accent-light);
+  color: var(--page-accent);
+
+  border: 1px solid
+    var(--page-accent-border);
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+#opponents .opponent-name-button:hover,
+#teammates .opponent-name-button:hover {
+  background: var(--page-accent-border);
+
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+
+/* 승률 강조 */
+
+#opponents .opponent-table .op-rate,
+#teammates .opponent-table .op-rate {
+  color: var(--page-accent);
+
+  font-size: 14px;
+  font-weight: 750;
+}
+
+
+/* 승무패 색상 */
+
+#opponents .op-win,
+#teammates .op-win {
+  color: #32734A;
+  font-weight: 600;
+}
+
+#opponents .op-draw,
+#teammates .op-draw {
+  color: #93782F;
+  font-weight: 600;
+}
+
+#opponents .op-loss,
+#teammates .op-loss {
+  color: #A14B4B;
+  font-weight: 600;
+}
+/* ========================================
+   선수 상세 전적 디자인
+======================================== */
+
+
+/* 상세 전적 패널 */
+
+#opponentDetailPanel,
+#teammateDetailPanel {
+  margin-top: 22px;
+
+  border-top: 4px solid
+    var(--page-accent-border);
+}
+
+#opponentDetailName,
+#teammateDetailName {
+  color: var(--page-accent);
+  font-size: 21px;
+}
+
+
+/* 도넛 그래프 및 요약 영역 */
+
+#opponents .opponent-detail-summary,
+#teammates .opponent-detail-summary {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 45px;
+  padding: 24px;
+
+  background: #FAF8FC;
+  border: 1px solid #F0EBF5;
+  border-radius: 14px;
+}
+
+
+/* 도넛 그래프 */
+
+#opponents .opponent-donut,
+#teammates .opponent-donut {
+  width: 190px;
+  height: 190px;
+
+  flex-shrink: 0;
+
+  box-shadow:
+    0 4px 15px rgba(73, 66, 83, 0.05);
+}
+
+#opponents .opponent-donut-center,
+#teammates .opponent-donut-center {
+  width: 148px;
+  height: 148px;
+
+  background: #FFFFFF;
+}
+
+#opponents .opponent-donut-center strong,
+#teammates .opponent-donut-center strong {
+  font-size: 30px;
+  font-weight: 750;
+
+  color: var(--page-accent);
+}
+
+
+/* 승무패 요약 */
+
+#opponents .opponent-detail-counts,
+#teammates .opponent-detail-counts {
+  flex: 1;
+  max-width: 360px;
+}
+
+#opponents .opponent-detail-counts p,
+#teammates .opponent-detail-counts p {
+  padding: 10px 15px;
+  margin: 7px 0;
+
+  background: #FFFFFF;
+  border-radius: 8px;
+}
+
+.opponent-detail-counts p:nth-child(2) {
+  background: #EAF4ED !important;
+}
+
+.opponent-detail-counts p:nth-child(3) {
+  background: #F8F3E5 !important;
+}
+
+.opponent-detail-counts p:nth-child(4) {
+  background: #FAEEEE !important;
+}
+
+
+/* 종류별 전적 */
+
+.opponent-breakdown-item {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+
+  background: #FAF8FC;
+
+  border: 1px solid #F0EBF5;
+  border-radius: 10px;
+}
+
+.opponent-breakdown-heading {
+  margin-bottom: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.opponent-result-bar {
+  height: 13px;
+
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.opponent-bar-win {
+  background: #80B597;
+}
+
+.opponent-bar-draw {
+  background: #C7B276;
+}
+
+.opponent-bar-loss {
+  background: #D39B9B;
+}
+
+.opponent-breakdown-caption {
+  margin-top: 8px;
+
+  color: #797181;
+  font-size: 12px;
+}
+/* ========================================
+   같은팀 승률 비교 그래프
+======================================== */
+
+.teammate-chart-panel {
+  margin-top: 22px;
+}
+
+.teammate-chart-item {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+
+  background: #FAF8FC;
+
+  border: 1px solid #F0EBF5;
+  border-radius: 10px;
+}
+
+.teammate-chart-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 10px;
+}
+
+.teammate-chart-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #494253;
+}
+
+.teammate-chart-games {
+  color: #958E9D;
+  font-size: 12px;
+}
+
+.teammate-chart-rate {
+  margin-left: auto;
+
+  color: #796393;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.teammate-chart-track {
+  height: 13px;
+
+  background: #EDE7F2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.teammate-chart-bar {
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #D6C6E9,
+    #A58ACD
+  );
+
+  border-radius: 999px;
+
+  transition: width 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teammate-chart-bar {
+    transition: none;
+  }
+}
+/* ========================================
+   상대 전적 및 같은팀 전적 반응형
+======================================== */
+
+@media (max-width: 900px) {
+
+  #opponents .opponent-detail-summary,
+  #teammates .opponent-detail-summary {
+    gap: 20px;
+    padding: 18px;
+  }
+
+  #opponents .stat-card,
+  #teammates .stat-card {
+    padding: 16px;
+  }
+
+  #opponents .stat-card h3,
+  #teammates .stat-card h3 {
+    font-size: 22px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  #opponents .welcome,
+  #teammates .welcome {
+    padding: 18px;
+  }
+
+  #opponents .opponent-stat-grid,
+  #teammates .opponent-stat-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #opponents .opponent-filters,
+  #teammates .opponent-filters {
+    grid-template-columns: 1fr;
+  }
+
+  #opponents .opponent-detail-summary,
+  #teammates .opponent-detail-summary {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #opponents .opponent-detail-counts,
+  #teammates .opponent-detail-counts {
+    width: 100%;
+    max-width: none;
+  }
+
+  .teammate-chart-heading {
+    flex-wrap: wrap;
+  }
+
+}
+/* ========================================
+   관리자 로그인 디자인 개선
+======================================== */
+
+#admin .admin-login {
+  min-height: 65vh;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+}
+
+#admin .login-card {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 38px 36px;
+
+  background: #FFFFFF;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 22px;
+
+  box-shadow:
+    0 12px 40px rgba(121, 99, 147, 0.08);
+}
+
+#admin .login-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 68px;
+  height: 68px;
+
+  margin: 0 auto 20px;
+
+  background: #E9E1F5;
+  border-radius: 20px;
+
+  font-size: 30px;
+}
+
+#admin .login-card h2 {
+  font-size: 25px;
+  margin: 0 0 8px;
+  letter-spacing: -0.8px;
+}
+
+#admin .login-card > p {
+  color: #797181;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+#admin .login-card label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#admin .login-card input {
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 14px;
+  margin-bottom: 18px;
+
+  border-radius: 10px;
+}
+
+#admin .login-button {
+  width: 100%;
+  min-height: 46px;
+
+  margin-top: 8px;
+
+  background: #9276B9;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#admin .login-button:hover {
+  background: #8063A8;
+}
+
+#admin .login-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+
+  border-top: 1px solid #F0EDF3;
+
+  color: #958E9D;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+#loginMessage {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+/* ========================================
+   관리자 상단 및 메뉴 탭 디자인
+======================================== */
+
+#adminDashboard .welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  padding: 20px 28px;
+  margin-bottom: 20px;
+}
+
+#adminDashboard .welcome h2 {
+  font-size: 24px;
+  margin: 6px 0;
+}
+
+#adminDashboard .welcome p {
+  margin: 5px 0;
+}
+
+#adminDashboard .logout-button {
+  flex-shrink: 0;
+
+  padding: 10px 18px;
+
+  background: #FFFFFF;
+  color: #796393;
+
+  border: 1px solid #DDD1ED;
+  border-radius: 9px;
+
+  font-weight: 600;
+}
+
+#adminDashboard .logout-button:hover {
+  background: #F0EAF7;
+}
+
+
+/* 관리자 계정 표시 */
+
+#adminAccount {
+  padding: 12px 16px;
+  margin: 15px 0 20px;
+
+  background: #F7F5F9;
+  color: #796393;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 9px;
+
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+
+/* 관리자 메뉴 탭 */
+
+#admin .admin-tabs {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+#admin .admin-tab {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 85px;
+  padding: 14px;
+
+  background: #FAF8FC;
+  color: #797181;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#admin .admin-tab span {
+  font-size: 23px;
+  line-height: 1;
+}
+
+#admin .admin-tab:hover {
+  background: #F0EAF7;
+  border-color: #DDD1ED;
+}
+
+#admin .admin-tab.active {
+  background: #E9E1F5;
+  color: #796393;
+
+  border-color: #C9B7E1;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 3px 10px rgba(121, 99, 147, 0.06);
+}
+/* ========================================
+   경기 등록 양식 디자인 개선
+======================================== */
+
+#matchForm {
+  margin-top: 10px;
+}
+
+#matchFormTitle {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+
+#matchForm .match-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+#matchForm .form-group {
+  min-width: 0;
+  margin-bottom: 18px;
+}
+
+#matchForm .form-group > label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #494253;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#matchForm input:not([type="radio"]),
+#matchForm select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+
+  padding: 11px 13px;
+
+  border-radius: 9px;
+}
+
+
+/* 경기 결과 선택 */
+
+#matchForm .result-options {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+#matchForm .result-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 52px;
+  padding: 12px;
+
+  background: #FFFFFF;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#matchForm .result-option.win {
+  color: #32734A;
+}
+
+#matchForm .result-option.draw {
+  color: #93782F;
+}
+
+#matchForm .result-option.lose {
+  color: #A14B4B;
+}
+
+#matchForm .result-option.win:has(input:checked) {
+  background: #E2F0E7;
+  border-color: #80B597;
+}
+
+#matchForm .result-option.draw:has(input:checked) {
+  background: #F6EFDC;
+  border-color: #C7B276;
+}
+
+#matchForm .result-option.lose:has(input:checked) {
+  background: #F8E5E5;
+  border-color: #D39B9B;
+}
+
+#matchForm .result-option.win input {
+  accent-color: #65A37D;
+}
+
+#matchForm .result-option.draw input {
+  accent-color: #B6A05C;
+}
+
+#matchForm .result-option.lose input {
+  accent-color: #C77C7C;
+}
+
+
+/* 선수 입력 영역 */
+
+#memberList,
+#opponentList {
+  padding: 15px;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 12px;
+
+  margin-bottom: 10px;
+}
+
+#memberList {
+  background: #F8F5FC;
+  border-color: #E2D7EE;
+}
+
+#opponentList {
+  background: #FCF6F7;
+  border-color: #F0DADA;
+}
+
+#matchForm .player-row {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+#matchForm .player-row:last-child {
+  margin-bottom: 0;
+}
+
+#matchForm .player-row input {
+  flex: 1;
+  min-width: 0;
+
+  background: #FFFFFF;
+}
+
+#matchForm .remove-player-button {
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  background: #FAEEEE;
+  color: #A14B4B;
+
+  border: 1px solid #F0DADA;
+  border-radius: 8px;
+
+  font-size: 20px;
+}
+
+#matchForm .add-player-button {
+  padding: 9px 15px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* 메모 입력 */
+
+#matchMemo {
+  width: 100%;
+  min-height: 100px;
+
+  padding: 13px;
+
+  line-height: 1.7;
+  resize: vertical;
+}
+
+
+/* 경기 저장 버튼 */
+
+#saveMatchButton {
+  width: 100%;
+  min-height: 48px;
+
+  padding: 14px 20px;
+  margin-top: 12px;
+
+  background: #9276B9;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#saveMatchButton:hover:not(:disabled) {
+  background: #8063A8;
+
+  box-shadow:
+    0 4px 14px rgba(121, 99, 147, 0.18);
+}
+
+
+/* 경기 수정 취소 */
+
+#cancelMatchEdit {
+  padding: 8px 14px;
+
+  background: #F7F5F9;
+  color: #797181;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 8px;
+}
+
+#cancelMatchEdit:hover {
+  background: #E9E1F5;
+  color: #796393;
+}
+/* ========================================
+   경기 관리 디자인 개선
+======================================== */
+
+#matchManagePanel .manage-heading {
+  margin-bottom: 18px;
+}
+
+#manageMatchSearch {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 12px 15px;
+  margin-bottom: 15px;
+}
+
+#manageMatchList {
+  display: grid;
+  gap: 14px;
+}
+
+#admin .manage-match-card {
+  padding: 20px;
+
+  background: #FFFFFF;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 13px;
+
+  box-shadow:
+    0 3px 12px rgba(73, 66, 83, 0.035);
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+#admin .manage-match-card:hover {
+  border-color: #D6C6E9;
+
+  box-shadow:
+    0 5px 18px rgba(73, 66, 83, 0.06);
+}
+
+#admin .manage-match-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#admin .manage-match-date {
+  color: #958E9D;
+  font-size: 12px;
+}
+
+#admin .manage-match-title {
+  color: #494253;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  margin: 8px 0;
+}
+
+#admin .manage-match-detail {
+  color: #797181;
+  font-size: 13px;
+  line-height: 1.8;
+
+  overflow-wrap: anywhere;
+}
+
+#admin .manage-match-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  margin-top: 15px;
+  padding-top: 14px;
+
+  border-top: 1px solid #F0EDF3;
+}
+
+#admin .edit-match-button,
+#admin .delete-match-button {
+  min-width: 70px;
+
+  padding: 9px 14px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+/* ========================================
+   선수 관리 디자인 개선
+======================================== */
+
+#admin .player-stat-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+#admin .player-stat-grid .stat-card {
+  padding: 18px 20px;
+}
+
+#admin .player-stat-grid .stat-card p {
+  margin: 0 0 8px;
+}
+
+#admin .player-stat-grid .stat-card h3 {
+  margin: 0;
+  color: #796393;
+  font-size: 27px;
+}
+
+
+/* 신규 선수 등록 */
+
+#admin .player-register-box {
+  padding: 20px;
+  margin-bottom: 20px;
+
+  background: #F8F5FC;
+
+  border: 1px solid #E2D7EE;
+  border-radius: 12px;
+}
+
+#playerRegisterForm {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+#newPlayerName {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+
+  padding: 11px 14px;
+
+  background: #FFFFFF;
+}
+
+#registerPlayerButton {
+  flex-shrink: 0;
+
+  min-height: 44px;
+  padding: 10px 18px;
+
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+
+/* 선수 검색 */
+
+#playerSearch {
+  width: 100%;
+  min-height: 42px;
+
+  padding: 11px 14px;
+  margin-bottom: 12px;
+}
+
+
+/* 선수 관리 테이블 */
+
+#playerManagePanel .table-wrap {
+  max-height: 520px;
+  overflow: auto;
+}
+
+#admin .player-manage-table {
+  width: 100%;
+
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#admin .player-manage-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  background: #EFEBF5;
+  color: #796393;
+
+  padding: 13px 12px;
+
+  white-space: nowrap;
+
+  box-shadow: 0 1px 0 #DED5E9;
+}
+
+#admin .player-manage-table td {
+  padding: 13px 12px;
+  vertical-align: middle;
+}
+
+#admin .player-manage-table tbody tr:nth-child(even) {
+  background: #FCFAFD;
+}
+
+#admin .player-manage-table tbody tr:hover {
+  background: #F7F3FB;
+}
+
+#admin .player-name-cell {
+  font-weight: 600;
+  color: #494253;
+}
+
+#admin .player-action-buttons {
+  display: flex;
+  justify-content: center;
+
+  gap: 7px;
+}
+
+#admin .rename-player-button,
+#admin .delete-player-button {
+  padding: 7px 12px;
+
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+/* 삭제 불가능한 선수 */
+
+#admin .delete-player-button:disabled {
+  background: #F1EFF3;
+  color: #A9A2B0;
+
+  border-color: #E8E3EC;
+
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+
+/* 선수 삭제 보호 안내 */
+
+#admin .player-protection-note {
+  padding: 12px 15px;
+  margin-top: 16px;
+
+  background: #F7F5F9;
+  color: #797181;
+
+  border: 1px solid #E8E3EC;
+  border-radius: 9px;
+
+  font-size: 12px;
+}
+/* ========================================
+   관리자 메뉴 반응형 디자인
+======================================== */
+
+@media (max-width: 1100px) {
+
+  #matchForm .match-form-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  #adminDashboard .welcome {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  #admin .login-card {
+    padding: 28px 22px;
+  }
+
+  #admin .admin-tabs {
+    gap: 7px;
+  }
+
+  #admin .admin-tab {
+    min-height: 70px;
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+
+  #matchForm .match-form-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  #matchForm .result-options {
+    gap: 6px;
+  }
+
+  #matchForm .result-option {
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+
+  #memberList,
+  #opponentList {
+    padding: 10px;
+  }
+
+  #admin .manage-match-card {
+    padding: 15px;
+  }
+
+  #admin .player-stat-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #playerRegisterForm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #newPlayerName {
+    width: 100%;
+  }
+
+  #registerPlayerButton {
+    width: 100%;
+  }
+
+}
+/* ========================================
+   사이드바 디자인 개선
+======================================== */
+
+.sidebar {
+  background: #F0ECF6;
+  border-right: 1px solid #E4DEED;
+}
+
+
+/* 로고 및 브랜드 */
+
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar .brand h2 {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+
+.sidebar .brand p {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #958E9D;
+  margin: 4px 0 0;
+}
+
+
+/* 메뉴 분류 제목 */
+
+.sidebar .menu-label {
+  color: #958E9D;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+
+/* 메뉴 버튼 */
+
+.sidebar .menu-item {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 46px;
+
+  gap: 12px;
+
+  padding: 12px 15px;
+  margin-bottom: 6px;
+
+  border-radius: 10px;
+
+  text-align: left;
+}
+
+
+/* 메뉴 아이콘 */
+
+.sidebar .menu-item svg {
+  width: 19px;
+  height: 19px;
+
+  stroke-width: 1.8;
+
+  flex-shrink: 0;
+  color: #8C7AA2;
+}
+
+
+/* 메뉴 이름 */
+
+.sidebar .menu-item .menu-text {
+  flex: 1;
+
+  font-size: 14px;
+  font-weight: inherit;
+}
+
+
+/* 마우스 오버 */
+
+.sidebar .menu-item:hover {
+  background: #E7DFF0;
+  color: #695183;
+}
+
+
+/* 선택된 메뉴 */
+
+.sidebar .menu-item.active {
+  background: #DED2EF;
+  color: #695183;
+
+  font-weight: 700;
+}
+
+.sidebar .menu-item.active svg {
+  color: #796393;
+  stroke-width: 2.2;
+}
+
+
+/* 선택 메뉴 우측 표시 */
+
+.sidebar .menu-item.active:not(
+  [data-page="admin"]
+)::after {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-top: 1.5px solid #796393;
+  border-right: 1.5px solid #796393;
+
+  transform: rotate(45deg);
+}
+
+
+/* 관리자 잠금 아이콘 */
+
+.sidebar .menu-item svg.lock {
+  width: 13px;
+  height: 13px;
+
+  margin-left: auto;
+
+  color: #958E9D;
+  stroke-width: 1.8;
+}
+
+
+/* 사이드바 하단 프로필 */
+
+.sidebar .sidebar-footer {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  border-top: 1px solid #E0D8E9;
+  padding-top: 18px;
+}
+
+.sidebar .profile-circle {
+  background: #E1D6EF;
+  color: #796393;
+
+  font-weight: 750;
+}
+
+.sidebar .sidebar-footer strong {
+  color: #494253;
+  font-size: 13px;
+}
+
+.sidebar .sidebar-footer p {
+  color: #958E9D;
+  font-size: 11px;
+  margin: 3px 0 0;
+}
+/* ========================================
+   사용자 지정 브랜드 로고
+======================================== */
+
+.sidebar .brand-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+  background: transparent;
+
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sidebar .brand-icon img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+/* ========================================
+   관리자 메뉴 벡터 아이콘
+======================================== */
+
+#admin .login-icon svg {
+  width: 34px;
+  height: 34px;
+
+  color: #796393;
+  stroke-width: 1.7;
+}
+
+#admin .admin-tab svg {
+  width: 24px;
+  height: 24px;
+
+  color: #958E9D;
+  stroke-width: 1.8;
+}
+
+#admin .admin-tab.active svg {
+  color: #796393;
+  stroke-width: 2;
+}
+/* ========================================
+   모바일 사이드바 및 메뉴 버튼
+======================================== */
+
+/* PC에서는 모바일 전용 요소 숨기기 */
+
+.mobile-menu-button,
+.mobile-overlay {
+  display: none;
+}
+
+
+/* 모바일 화면 */
+
+@media (max-width: 767px) {
+
+  .app {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+
+  /* 사이드바 */
+
+  .sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 270px;
+    max-width: 85vw;
+
+    height: 100vh;
+    height: 100dvh;
+
+    overflow-y: auto;
+
+    z-index: 1001;
+
+    transform: translateX(-105%);
+    visibility: hidden;
+
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s ease;
+
+    box-shadow:
+      8px 0 30px rgba(73, 66, 83, 0.12);
+  }
+
+  body.mobile-menu-open .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+
+  /* 메뉴 버튼 */
+
+  .mobile-menu-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: #F0EAF7;
+    color: #796393;
+
+    border: 1px solid #E2D7EE;
+    border-radius: 10px;
+
+    cursor: pointer;
+  }
+
+  .mobile-menu-button svg {
+    width: 23px;
+    height: 23px;
+
+    stroke-width: 2;
+  }
+
+
+  /* 메뉴 바깥 어두운 배경 */
+
+  .mobile-overlay {
+    display: block;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(40, 32, 50, 0.35);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 1000;
+
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  body.mobile-menu-open .mobile-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  body.mobile-menu-open {
+    overflow: hidden;
+  }
+
+}
+/* ========================================
+   모바일 상단 헤더 및 기본 레이아웃
+======================================== */
+
+.main,
+.content,
+.page,
+.panel {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+
+  .topbar {
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    height: auto;
+    min-height: 65px;
+
+    padding: 12px 16px;
+
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8E3EC;
+
+    z-index: 100;
+  }
+
+  .topbar .breadcrumb {
+    font-size: 9px;
+    margin: 0 0 3px;
+  }
+
+  #pageTitle {
+    font-size: 19px;
+    margin: 0;
+  }
+
+  .topbar-right {
+    display: none;
+  }
+
+  .content {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .page {
+    max-width: 100%;
+  }
+
+  .welcome {
+    padding: 18px !important;
+    margin-bottom: 16px !important;
+
+    border-radius: 13px;
+  }
+
+  .welcome h2 {
+    font-size: 20px !important;
+    line-height: 1.4;
+  }
+
+  .welcome p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .panel {
+    max-width: 100%;
+
+    padding: 15px !important;
+
+    border-radius: 12px;
+  }
+
+  .panel h2 {
+    font-size: 17px;
+  }
+
+  .panel h3 {
+    font-size: 15px;
+  }
+
+}
+/* ========================================
+   반응형 통계 카드
+======================================== */
+
+@media (min-width: 768px)
+  and (max-width: 1199px) {
+
+  #records .record-stat-grid,
+  #statistics .statistics-summary-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 767px) {
+
+  #records .record-stat-grid,
+  #statistics .statistics-summary-grid,
+  #statistics .funding-streak-grid,
+  #statistics .ranking-stat-grid,
+  #statistics .factory-summary-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  #opponents .opponent-stat-grid,
+  #teammates .opponent-stat-grid,
+  #admin .player-stat-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  /* 카드가 3개인 경우 마지막 카드 전체 너비 */
+
+  #opponents .opponent-stat-grid
+    > :last-child:nth-child(odd),
+
+  #teammates .opponent-stat-grid
+    > :last-child:nth-child(odd),
+
+  #admin .player-stat-grid
+    > :last-child:nth-child(odd) {
+
+    grid-column: 1 / -1;
+  }
+
+  .stat-card {
+    min-width: 0;
+    padding: 14px !important;
+  }
+
+  .stat-card p {
+    font-size: 12px;
+    margin-bottom: 7px;
+  }
+
+  .stat-card h3 {
+    font-size: 24px !important;
+    overflow-wrap: anywhere;
+  }
+
+  .statistics-mini-card {
+    min-width: 0;
+    padding: 12px !important;
+  }
+
+  .statistics-mini-card h3 {
+    font-size: 21px !important;
+  }
+
+}
+/* ========================================
+   모바일 테이블 및 검색 필터
+======================================== */
+
+@media (max-width: 767px) {
+
+  /* 검색 및 필터 */
+
+  #records .filter-bar {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  #recordSearch {
+    grid-column: 1 / -1;
+  }
+
+  #records .filter-bar input,
+  #records .filter-bar select,
+  #records .filter-bar button {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+  }
+
+  #opponents .opponent-filters,
+  #teammates .opponent-filters {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+
+  /* 테이블 내부 스크롤 */
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  #records .table-wrap {
+    max-height: 55vh;
+    overflow: auto;
+  }
+
+  #records .record-table {
+    min-width: 1000px;
+  }
+
+  #opponents .opponent-table,
+  #teammates .opponent-table {
+    min-width: 650px;
+  }
+
+  #admin .player-manage-table {
+    min-width: 600px;
+  }
+
+  .record-table th,
+  .record-table td,
+  .opponent-table th,
+  .opponent-table td {
+    padding: 10px 9px !important;
+    font-size: 12px !important;
+  }
+
+
+  /* 패널 제목 */
+
+  .panel-heading,
+  .manage-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+
+  /* 터치하기 편한 입력창 */
+
+  input:not([type="radio"]):not([type="checkbox"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+}
+/* ========================================
+   모바일 전체 통계 및 그래프
+======================================== */
+
+@media (max-width: 767px) {
+
+  .stats-feature-grid,
+  .stats-pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  #statistics .statistics-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #statistics .statistics-filters {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 8px;
+  }
+
+  #statistics .statistics-filters select,
+  #statistics .statistics-filters input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #statistics .funding-stat-layout {
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+  }
+
+  #statistics .funding-chart-wrap {
+    width: 180px;
+    height: 180px;
+  }
+
+  #statistics .funding-result-list {
+    width: 100%;
+    max-width: 100%;
+  }
+
+
+  /* Chart.js 그래프 영역 */
+
+  .statistics-chart-wrap {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    height: 240px;
+  }
+
+  .statistics-chart-wrap canvas {
+    max-width: 100%;
+  }
+
+
+  /* 공장 최근 30경기 */
+
+  #factoryRecentGrid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+  }
+
+  #factoryRecentGrid > * {
+    min-width: 0;
+  }
+
+
+  /* 상대 및 같은팀 상세 전적 */
+
+  .opponent-detail-summary {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .opponent-detail-counts {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .teammate-chart-heading {
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* 화면이 매우 작은 스마트폰 */
+
+@media (max-width: 360px) {
+
+  .content {
+    padding: 10px;
+  }
+
+  .panel {
+    padding: 12px !important;
+  }
+
+  .stat-card h3 {
+    font-size: 21px !important;
+  }
+
+  #opponents .opponent-filters,
+  #teammates .opponent-filters {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* 애니메이션 최소화 설정 존중 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sidebar,
+  .mobile-overlay {
+    transition: none;
+  }
+
+}
+/* ========================================
+   사이트 최초 접속 로딩 화면
+======================================== */
+
+.site-loader[hidden] {
+  display: none;
+}
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #F7F5F0;
+
+  z-index: 9999;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+.site-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-loader-content {
+  width: 100%;
+  max-width: 320px;
+
+  padding: 30px;
+
+  text-align: center;
+}
+
+
+/* 사용자 지정 로고 */
+
+.site-loader-logo {
+  display: block;
+
+  width: 84px;
+  height: 84px;
+
+  margin: 0 auto 24px;
+
+  object-fit: contain;
+  border-radius: 18px;
+
+  animation: loaderLogo 1.8s ease-in-out infinite;
+}
+
+@keyframes loaderLogo {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+}
+
+
+/* 사이트 이름 */
+
+.site-loader-content h1 {
+  margin: 0;
+
+  color: #494253;
+
+  font-size: 30px;
+  font-weight: 750;
+
+  letter-spacing: -1px;
+}
+
+.site-loader-subtitle {
+  margin: 8px 0 30px;
+
+  color: #958E9D;
+
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+
+/* 로딩 진행 표시 */
+
+.site-loader-track {
+  width: 180px;
+  height: 5px;
+
+  margin: 0 auto;
+
+  background: #E9E1F5;
+
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.site-loader-progress {
+  width: 38%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #B9A3D8,
+    #9276B9
+  );
+
+  border-radius: 999px;
+
+  animation: loaderProgress 1.4s ease-in-out infinite;
+}
+
+@keyframes loaderProgress {
+
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(265%);
+  }
+
+}
+
+.site-loader-message {
+  margin-top: 16px;
+
+  color: #958E9D;
+  font-size: 12px;
+}
+/* ========================================
+   페이지 전환 애니메이션
+======================================== */
+
+.page.active {
+  animation: pageFadeIn 0.28s ease-out;
+}
+
+@keyframes pageFadeIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+/* ========================================
+   통계 카드 순차 등장 애니메이션
+======================================== */
+
+.page.active .stat-card {
+  animation: statCardEnter 0.35s ease-out backwards;
+}
+
+@keyframes statCardEnter {
+
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.page.active .stat-card:nth-child(1) {
+  animation-delay: 0.03s;
+}
+
+.page.active .stat-card:nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+.page.active .stat-card:nth-child(3) {
+  animation-delay: 0.11s;
+}
+
+.page.active .stat-card:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.page.active .stat-card:nth-child(5) {
+  animation-delay: 0.19s;
+}
+
+.page.active .stat-card:nth-child(6) {
+  animation-delay: 0.23s;
+}
+/* ========================================
+   데이터 조회 로딩 표시
+======================================== */
+
+.is-loading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #796393;
+}
+
+.is-loading::before {
+  content: "";
+
+  display: inline-block;
+
+  width: 15px;
+  height: 15px;
+
+  flex-shrink: 0;
+
+  border: 2px solid #E2D7EE;
+  border-top-color: #9276B9;
+
+  border-radius: 50%;
+
+  animation: dataLoadingSpin 0.7s linear infinite;
+}
+
+@keyframes dataLoadingSpin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* 테이블 내부 로딩 메시지 */
+
+td.is-loading {
+  display: table-cell;
+  text-align: center;
+}
+
+td.is-loading::before {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+/* ========================================
+   버튼 및 입력창 애니메이션
+======================================== */
+
+button {
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+
+/* 입력창 포커스 */
+
+input,
+select,
+textarea {
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #B9A3D8;
+
+  box-shadow:
+    0 0 0 3px rgba(185, 163, 216, 0.15);
+}
+
+
+/* 새로고침 아이콘 회전 */
+
+.refresh-icon-spinning {
+  animation: refreshIconSpin 0.6s ease;
+}
+
+@keyframes refreshIconSpin {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+/* ========================================
+   새로고침 버튼 아이콘
+======================================== */
+
+.animated-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+}
+
+.animated-refresh-button svg {
+  width: 15px;
+  height: 15px;
+
+  flex-shrink: 0;
+
+  stroke-width: 1.8;
+}
+/* ========================================
+   접근성 및 애니메이션 최소화
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-loader,
+  .site-loader-logo,
+  .site-loader-progress,
+  .page.active,
+  .page.active .stat-card,
+  .is-loading::before,
+  .refresh-icon-spinning,
+  .teammate-chart-bar,
+  .sidebar,
+  .mobile-overlay {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    transition: none !important;
+  }
+
+  button:not(:disabled):active {
+    transform: none;
+  }
+
+}

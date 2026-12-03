@@ -1,0 +1,2002 @@
+
+:root {
+  --background: #F7F5F0;
+  --sidebar: #EFEBF5;
+  --white: #FFFFFF;
+  --purple: #B9A3D8;
+  --purple-light: #E9E1F5;
+  --purple-dark: #796393;
+  --text: #494253;
+  --muted: #958E9D;
+  --border: #E8E3EC;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "Malgun Gothic", sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 왼쪽 사이드바 */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 30px 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 35px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--purple);
+  color: white;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.brand h2 {
+  font-size: 18px;
+}
+
+.brand p {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.menu-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  padding: 0 12px;
+  margin: 12px 0;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 14px 13px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.menu-item > span:first-child {
+  width: 20px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--purple-dark);
+}
+
+.menu-item:hover {
+  background: rgba(255,255,255,0.7);
+}
+
+.menu-item.active {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  font-weight: bold;
+}
+
+.menu-bottom {
+  margin-top: 35px;
+}
+
+.lock {
+  margin-left: auto;
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 20px 8px 0;
+  border-top: 1px solid #DDD6E7;
+}
+
+.profile-circle {
+  width: 38px;
+  height: 38px;
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.sidebar-footer strong {
+  font-size: 12px;
+}
+
+.sidebar-footer p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* 메인 화면 */
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 85px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.topbar h1 {
+  font-size: 21px;
+}
+
+.season-badge {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 38px 45px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.welcome {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--purple-dark);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.welcome p:last-child {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 통계 카드 */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(80,60,100,0.025);
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.stat-card h3 {
+  font-size: 27px;
+  color: var(--purple-dark);
+}
+
+.stat-card small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+/* 경기 목록 패널 */
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(80,60,100,0.025);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.panel-heading h2,
+.panel h2 {
+  font-size: 18px;
+}
+
+.count-badge {
+  color: var(--purple-dark);
+  background: var(--purple-light);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+  background: #FAF9FC;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.filter-bar input {
+  flex: 1;
+}
+
+.filter-bar input::placeholder {
+  color: #B5AEBB;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+th {
+  background: #F7F4FA;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+  padding: 15px 13px;
+}
+
+td {
+  padding: 17px 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 45px 10px;
+}
+
+.empty-state {
+  margin-top: 22px;
+  padding: 55px 15px;
+  background: #FAF9FC;
+  border: 1px dashed #DDD5E8;
+  border-radius: 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  font-size: 10px;
+}
+
+/* 모바일 대응 */
+
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .content {
+    padding: 30px 25px;
+  }
+
+  .topbar {
+    padding: 0 25px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .brand {
+    padding-bottom: 15px;
+  }
+
+  .menu-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .menu {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .menu-item {
+    width: auto;
+    min-width: max-content;
+    padding: 11px;
+  }
+
+  .menu-bottom {
+    margin-top: 5px;
+  }
+
+  .topbar {
+    height: 70px;
+    padding: 0 18px;
+  }
+
+  .content {
+    padding: 25px 15px;
+  }
+
+  .welcome h2 {
+    font-size: 22px;
+  }
+
+  .stat-grid {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .filter-bar input {
+    flex-basis: 100%;
+  }
+}
+.today-date {
+  color: var(--purple-dark);
+  background: var(--purple-light);
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+/* =========================
+   관리자 로그인 디자인
+========================= */
+
+.admin-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 65vh;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1px solid #E8E3EC;
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(121, 99, 147, 0.08);
+}
+
+.login-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E9E1F5;
+  border-radius: 18px;
+  font-size: 28px;
+}
+
+.login-card h2 {
+  text-align: center;
+  color: #494253;
+  margin-bottom: 10px;
+}
+
+.login-card > p {
+  text-align: center;
+  color: #958E9D;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.login-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: #796393;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.login-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: 1px solid #E8E3EC;
+  border-radius: 10px;
+  background: #FAF9FC;
+  color: #494253;
+  outline: none;
+  font-size: 14px;
+}
+
+.login-card input:focus {
+  border-color: #B9A3D8;
+  background: #FFFFFF;
+}
+
+.login-button {
+  width: 100%;
+  padding: 14px;
+  background: #B9A3D8;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #A58ACD;
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#loginMessage {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #C65D5D;
+}
+
+.login-footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #958E9D;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.logout-button {
+  padding: 10px 18px;
+  background: #E9E1F5;
+  color: #796393;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #DCD0EE;
+}
+
+#adminAccount {
+  margin-top: 15px;
+  color: #796393;
+  font-size: 13px;
+}/* =========================
+   경기 등록 화면
+========================= */
+
+.match-form {
+  margin-top: 25px;
+}
+
+.match-form h2 {
+  margin-bottom: 25px;
+}
+
+.match-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.match-form .form-group {
+  margin-bottom: 22px;
+}
+
+.match-form .form-group > label {
+  display: block;
+  color: #796393;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.match-form input:not([type="radio"]),
+.match-form select,
+.match-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #E8E3EC;
+  border-radius: 10px;
+  background: #FAF9FC;
+  color: #494253;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.match-form input:focus,
+.match-form select:focus,
+.match-form textarea:focus {
+  border-color: #B9A3D8;
+  background: #FFFFFF;
+}
+
+.match-form textarea {
+  resize: vertical;
+}
+
+.result-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.result-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.result-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.result-option span {
+  display: block;
+  padding: 15px;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-weight: bold;
+  background: #F5F3F7;
+  color: #958E9D;
+}
+
+.result-option input:focus-visible + span {
+  outline: 2px solid #796393;
+}
+
+.result-option.win input:checked + span {
+  background: #DCEFE2;
+  border-color: #80B597;
+  color: #32734A;
+}
+
+.result-option.draw input:checked + span {
+  background: #F1E7CE;
+  border-color: #C7B276;
+  color: #93782F;
+}
+
+.result-option.lose input:checked + span {
+  background: #F5DCDC;
+  border-color: #D39B9B;
+  color: #A14B4B;
+}
+
+.player-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.player-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.remove-player-button {
+  width: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  background: #F5DCDC;
+  color: #A14B4B;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.add-player-button {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed #B9A3D8;
+  border-radius: 10px;
+  background: #F7F3FC;
+  color: #796393;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-player-button:hover {
+  background: #E9E1F5;
+}
+
+.save-match-button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #B9A3D8;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.save-match-button:hover {
+  background: #A58ACD;
+}
+
+.save-match-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#matchMessage {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .match-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================
+   전적 기록 페이지
+========================= */
+
+.record-stat-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.win-text {
+  color: #32734A !important;
+}
+
+.draw-text {
+  color: #93782F !important;
+}
+
+.lose-text {
+  color: #A14B4B !important;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 11px 13px;
+  border: 1px solid #E8E3EC;
+  border-radius: 9px;
+  background: #FAF9FC;
+  color: #494253;
+  font-family: inherit;
+  outline: none;
+}
+
+.filter-bar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+#resetFilters {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #E9E1F5;
+  color: #796393;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#resetFilters:hover {
+  background: #DCD0EE;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.record-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+}
+
+.record-table th {
+  white-space: nowrap;
+  font-size: 12px;
+  color: #796393;
+  background: #F7F3FC;
+  padding: 14px 10px;
+}
+
+.record-table td {
+  padding: 15px 10px;
+  font-size: 13px;
+  border-bottom: 1px solid #E8E3EC;
+  vertical-align: middle;
+}
+
+.record-table tbody tr:hover {
+  background: #FAF8FC;
+}
+
+.record-table td:nth-child(8),
+.record-table td:nth-child(9) {
+  min-width: 120px;
+}
+
+.record-table td:last-child {
+  min-width: 150px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 승무패 표시 */
+
+.match-result {
+  display: inline-block;
+  min-width: 30px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.match-result.win {
+  background: #DCEFE2;
+  color: #32734A;
+}
+
+.match-result.draw {
+  background: #F1E7CE;
+  color: #93782F;
+}
+
+.match-result.lose {
+  background: #F5DCDC;
+  color: #A14B4B;
+}
+
+/* 선수 이름 표시 */
+
+.player-tag {
+  display: inline-block;
+  padding: 4px 8px;
+  margin: 2px;
+  border-radius: 6px;
+  background: #E9E1F5;
+  color: #796393;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.opponent-tag {
+  background: #F1EBE2;
+  color: #8A735B;
+}
+
+@media (max-width: 1300px) {
+  .record-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .record-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* =========================
+   관리자 하위 메뉴
+========================= */
+
+.admin-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.admin-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 10px;
+  border: 2px solid #E8E3EC;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #796393;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-tab span {
+  font-size: 25px;
+}
+
+.admin-tab:hover {
+  background: #FAF7FD;
+}
+
+.admin-tab.active {
+  background: #E9E1F5;
+  border-color: #B9A3D8;
+}
+
+/* 경기 수정 화면 */
+
+.edit-form-heading,
+.manage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.edit-form-heading h2 {
+  margin: 0;
+}
+
+.cancel-edit-button,
+.manage-refresh-button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #E9E1F5;
+  color: #796393;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 경기 관리 목록 */
+
+.manage-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-bottom: 15px;
+  border: 1px solid #E8E3EC;
+  border-radius: 10px;
+  background: #FAF9FC;
+  font-family: inherit;
+  color: #494253;
+}
+
+.manage-match-card {
+  padding: 20px;
+  margin-bottom: 12px;
+  border: 1px solid #E8E3EC;
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+.manage-match-card:hover {
+  border-color: #B9A3D8;
+}
+
+.manage-match-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.manage-match-date {
+  font-size: 12px;
+  color: #958E9D;
+}
+
+.manage-match-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #494253;
+  margin-bottom: 10px;
+}
+
+.manage-match-detail {
+  font-size: 13px;
+  color: #796393;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.manage-match-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.edit-match-button,
+.delete-match-button {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.edit-match-button {
+  background: #E9E1F5;
+  color: #796393;
+}
+
+.delete-match-button {
+  background: #F5DCDC;
+  color: #A14B4B;
+}
+
+.edit-match-button:hover {
+  background: #DCD0EE;
+}
+
+.delete-match-button:hover {
+  background: #EDC5C5;
+}
+
+.delete-match-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#manageMatchMessage {
+  margin: 15px 0;
+  font-size: 13px;
+  color: #796393;
+}
+/* =========================
+   선수 관리 페이지
+========================= */
+
+.player-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.player-register-box {
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid #E8E3EC;
+  border-radius: 12px;
+  background: #FAF9FC;
+}
+
+.player-register-box h3 {
+  margin-bottom: 15px;
+  color: #494253;
+}
+
+#playerRegisterForm {
+  display: flex;
+  gap: 10px;
+}
+
+#newPlayerName {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #E8E3EC;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #494253;
+  font-family: inherit;
+  outline: none;
+}
+
+#newPlayerName:focus {
+  border-color: #B9A3D8;
+}
+
+#registerPlayerButton {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #B9A3D8;
+  color: #FFFFFF;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#registerPlayerButton:hover {
+  background: #A58ACD;
+}
+
+#registerPlayerButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.player-manage-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.player-manage-table th {
+  padding: 14px 10px;
+  background: #F7F3FC;
+  color: #796393;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.player-manage-table td {
+  padding: 15px 10px;
+  border-bottom: 1px solid #E8E3EC;
+  color: #494253;
+  font-size: 13px;
+  text-align: center;
+}
+
+.player-manage-table tbody tr:hover {
+  background: #FAF8FC;
+}
+
+.player-name-cell {
+  font-weight: bold;
+}
+
+.player-action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.rename-player-button,
+.delete-player-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rename-player-button {
+  background: #E9E1F5;
+  color: #796393;
+}
+
+.delete-player-button {
+  background: #F5DCDC;
+  color: #A14B4B;
+}
+
+.rename-player-button:disabled,
+.delete-player-button:disabled {
+  background: #F1EFF3;
+  color: #B7B0BE;
+  cursor: not-allowed;
+}
+
+.player-protection-note {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #958E9D;
+}
+
+#playerManageMessage {
+  margin: 12px 0;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+#playerListCount {
+  color: #796393;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .player-stat-grid {
+    gap: 8px;
+  }
+
+  #registerPlayerButton {
+    padding: 10px 15px;
+  }
+}
+/* =========================
+   상대 전적 페이지
+========================= */
+
+.opponent-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.opponent-stat-grid h3 {
+  overflow-wrap: anywhere;
+}
+
+.opponent-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.opponent-filters select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E8E3EC;
+  border-radius: 9px;
+  background: #FAF9FC;
+  color: #494253;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.opponent-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.opponent-table th {
+  padding: 14px 10px;
+  background: #F7F3FC;
+  color: #796393;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.opponent-table td {
+  padding: 15px 10px;
+  border-bottom: 1px solid #E8E3EC;
+  color: #494253;
+  font-size: 13px;
+  text-align: center;
+}
+
+.opponent-table tbody tr:hover {
+  background: #FAF8FC;
+}
+
+.opponent-name-button {
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #796393;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.opponent-name-button:hover {
+  text-decoration: underline;
+}
+
+.opponent-table .op-win,
+.op-win {
+  color: #32734A;
+}
+
+.opponent-table .op-draw,
+.op-draw {
+  color: #93782F;
+}
+
+.opponent-table .op-loss,
+.op-loss {
+  color: #A14B4B;
+}
+
+.opponent-table .op-rate {
+  color: #796393;
+  font-weight: bold;
+}
+
+.opponent-note {
+  margin-top: 15px;
+  color: #958E9D;
+  font-size: 12px;
+}
+
+#opponentMessage,
+#opponentDetailMessage {
+  margin: 15px 0;
+  color: #796393;
+  font-size: 13px;
+}
+
+#opponentDetailPanel {
+  margin-top: 25px;
+}
+
+.opponent-detail-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 14px;
+  background: #FAF9FC;
+}
+
+/* 승무패 원형 그래프 */
+
+.opponent-donut {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #E8E3EC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opponent-donut-center {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.opponent-donut-center strong {
+  color: #494253;
+  font-size: 30px;
+}
+
+.opponent-donut-center span {
+  color: #958E9D;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.opponent-detail-counts {
+  flex: 1;
+  max-width: 300px;
+}
+
+.opponent-detail-counts p {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #E8E3EC;
+}
+
+.opponent-detail-counts strong {
+  font-size: 18px;
+}
+
+/* 종류별 전적 그래프 */
+
+#opponentTypeBreakdown {
+  margin: 20px 0 35px;
+}
+
+.opponent-breakdown-item {
+  margin-bottom: 20px;
+}
+
+.opponent-breakdown-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #494253;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.opponent-result-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #E8E3EC;
+}
+
+.opponent-bar-win {
+  background: #80B597;
+}
+
+.opponent-bar-draw {
+  background: #C7B276;
+}
+
+.opponent-bar-loss {
+  background: #D39B9B;
+}
+
+.opponent-breakdown-caption {
+  margin-top: 7px;
+  color: #958E9D;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+
+  .opponent-stat-grid {
+    gap: 8px;
+  }
+
+  .opponent-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .opponent-detail-summary {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .opponent-detail-counts {
+    width: 100%;
+  }
+
+}
+/* =========================
+   같은팀 전적 페이지
+========================= */
+
+.teammate-filters {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#teammateMessage,
+#teammateDetailMessage {
+  margin: 15px 0;
+  color: #796393;
+  font-size: 13px;
+}
+
+#teammateDetailPanel {
+  margin-top: 25px;
+}
+
+#teammateTypeBreakdown {
+  margin: 20px 0 35px;
+}
+
+/* 팀원별 승률 비교 그래프 */
+
+.teammate-chart-panel {
+  margin-top: 25px;
+}
+
+#teammateComparisonChart {
+  margin-top: 25px;
+}
+
+.teammate-chart-item {
+  margin-bottom: 22px;
+}
+
+.teammate-chart-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.teammate-chart-name {
+  color: #494253;
+  font-size: 14px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.teammate-chart-games {
+  color: #958E9D;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.teammate-chart-rate {
+  margin-left: auto;
+  color: #796393;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.teammate-chart-track {
+  height: 16px;
+  background: #E8E3EC;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.teammate-chart-bar {
+  height: 100%;
+  background: #B9A3D8;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 1000px) {
+
+  .teammate-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .teammate-filters {
+    grid-template-columns: 1fr;
+  }
+
+}
+/* =====================================
+   전체 통계 페이지
+===================================== */
+
+#statistics {
+  --stats-purple: #796393;
+  --stats-light: #F7F5F9;
+  --stats-green: #32734A;
+  --stats-yellow: #93782F;
+  --stats-red: #A14B4B;
+}
+
+#statistics .stats-win {
+  color: var(--stats-green);
+}
+
+#statistics .stats-draw {
+  color: var(--stats-yellow);
+}
+
+#statistics .stats-loss {
+  color: var(--stats-red);
+}
+
+.statistics-panel {
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+.statistics-section-heading {
+  margin: 25px 0 15px;
+}
+
+.statistics-section-heading h2 {
+  margin: 5px 0;
+}
+
+.statistics-note {
+  color: #958E9D;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.statistics-chart-title {
+  margin: 30px 0 15px;
+}
+
+
+/* 기간 필터 */
+
+.statistics-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.statistics-filters select,
+.statistics-filters input,
+#factoryRecentLimit {
+  padding: 10px 14px;
+  border: 1px solid #E8E3EC;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #494253;
+  font: inherit;
+}
+
+#statisticsCustomDates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#statisticsMessage,
+#factoryRecentMessage {
+  color: #796393;
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+
+
+/* 전체 요약 */
+
+.statistics-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
+
+
+/* 펀딩킬내기 */
+
+.funding-stat-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 30px 15px;
+}
+
+.funding-chart-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+}
+
+.funding-chart-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.funding-chart-center strong {
+  font-size: 34px;
+  color: #796393;
+}
+
+.funding-chart-center span {
+  font-size: 13px;
+  color: #958E9D;
+  margin-top: 5px;
+}
+
+.funding-result-list {
+  flex: 1;
+  max-width: 350px;
+}
+
+.funding-result-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #E8E3EC;
+}
+
+.funding-result-list strong {
+  font-size: 20px;
+}
+
+.funding-streak-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+
+/* 공통 미니 통계 카드 */
+
+.statistics-mini-card {
+  background: #F7F5F9;
+  border: 1px solid #E8E3EC;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+}
+
+.statistics-mini-card p {
+  color: #958E9D;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.statistics-mini-card h3 {
+  font-size: 27px;
+  color: #796393;
+  margin: 0;
+}
+
+.statistics-mini-card span {
+  display: block;
+  color: #958E9D;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+
+/* 평균 순위 */
+
+.ranking-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+
+/* 공장 최근 경기 */
+
+.factory-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.factory-summary-grid p {
+  color: #958E9D;
+  font-size: 13px;
+}
+
+.factory-summary-grid h3 {
+  font-size: 28px;
+  color: #796393;
+  margin: 10px 0;
+}
+
+#factoryResultBar {
+  display: flex;
+  height: 12px;
+  background: #E8E3EC;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+#factoryRecentGrid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#factoryRecentGrid .empty-state {
+  grid-column: 1 / -1;
+}
+
+.factory-result-cell {
+  aspect-ratio: 1 / 1;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.factory-result-cell.win {
+  background: #DDEEE3;
+  color: #32734A;
+}
+
+.factory-result-cell.draw {
+  background: #F3ECD5;
+  color: #93782F;
+}
+
+.factory-result-cell.lose {
+  background: #F5DCDC;
+  color: #A14B4B;
+}
+
+.factory-result-cell:hover {
+  transform: translateY(-3px);
+}
+
+.factory-result-cell.selected {
+  border-color: #796393;
+}
+
+.factory-flow-label {
+  display: flex;
+  justify-content: space-between;
+  color: #958E9D;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.factory-match-detail {
+  background: #F7F5F9;
+  border: 1px solid #E8E3EC;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.factory-match-detail h3 {
+  margin-top: 0;
+  color: #796393;
+}
+
+.factory-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid #E8E3EC;
+  font-size: 14px;
+}
+
+.factory-detail-row:last-child {
+  border-bottom: none;
+}
+
+.factory-detail-row span {
+  color: #958E9D;
+  flex-shrink: 0;
+}
+
+.factory-detail-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+
+/* 그래프 */
+
+.statistics-chart-wrap {
+  position: relative;
+  height: 300px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+
+/* 분류별 통계 */
+
+#statisticsTypeBars,
+#statisticsMethodBars {
+  margin: 25px 0 35px;
+}
+
+.statistics-group-item {
+  margin-bottom: 22px;
+}
+
+.statistics-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.statistics-group-count {
+  color: #958E9D;
+  font-size: 12px;
+}
+
+.statistics-group-rate {
+  color: #796393;
+  font-weight: bold;
+}
+
+.statistics-group-heading .statistics-group-rate {
+  margin-left: auto;
+}
+
+.statistics-group-track {
+  height: 14px;
+  background: #E8E3EC;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.statistics-group-bar {
+  height: 100%;
+  background: #B9A3D8;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+
+/* 반응형 디자인 */
+
+@media (max-width: 1100px) {
+
+  .statistics-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .statistics-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .funding-stat-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .funding-result-list {
+    width: 100%;
+  }
+
+  .funding-chart-wrap {
+    width: 180px;
+    height: 180px;
+  }
+
+  .funding-streak-grid {
+    gap: 6px;
+  }
+
+  .statistics-mini-card {
+    padding: 15px 8px;
+  }
+
+  .statistics-mini-card h3 {
+    font-size: 21px;
+  }
+
+  .factory-summary-grid h3 {
+    font-size: 22px;
+  }
+
+  #factoryRecentGrid {
+    gap: 4px;
+  }
+
+  .factory-result-cell {
+    font-size: 12px;
+    border-radius: 4px;
+  }
+
+  .statistics-chart-wrap {
+    height: 240px;
+  }
+
+}
