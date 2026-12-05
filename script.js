@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     adminDashboard.style.display = "block";
 
     adminAccount.textContent =
-      "로그인 계정: " + user.email;
+      "로그인 계정: seria";
   }
 
   // 관리자 권한 확인
@@ -112,8 +112,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     event.preventDefault();
 
-    const email =
-      document.getElementById("adminEmail").value.trim();
+    const username =
+  document.getElementById("adminEmail").value.trim();
 
     const password =
       document.getElementById("adminPassword").value;
@@ -124,17 +124,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
 
-      const { error } =
-        await db.auth.signInWithPassword({
-          email: email,
-          password: password
-        });
+      const { data, error } =
+  await db.functions.invoke("admin-login", {
+    body: {
+      username: username,
+      password: password
+    }
+  });
 
-      if (error) {
-        loginMessage.textContent =
-          "로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요.";
-        return;
-      }
+if (
+  error ||
+  !data?.success ||
+  !data?.access_token ||
+  !data?.refresh_token
+) {
+  loginMessage.textContent =
+    "로그인에 실패했습니다. 아이디와 비밀번호를 확인하세요.";
+  return;
+}
+
+const { error: sessionError } =
+  await db.auth.setSession({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token
+  });
+
+if (sessionError) {
+  loginMessage.textContent =
+    "로그인 세션 설정에 실패했습니다.";
+  return;
+}
 
       await checkAdmin();
 
